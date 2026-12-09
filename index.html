@@ -7,6 +7,7 @@
 <title>Aula 03 — Por onde a informação viaja | Arquitetura de Redes com IoT</title>
 <link rel="stylesheet" href="deck/deck.css?v=3">
 <link rel="stylesheet" href="aula.css?v=3">
+<link rel="stylesheet" href="motion.css?v=1">
 <style>
   #capa .vis { left:700px; top:150px; width:900px; height:600px; }
   .pulso { fill:none; stroke:var(--acento); stroke-width:10; stroke-linecap:round; stroke-dasharray:40 260; animation:corre 1.6s linear infinite; }
@@ -41,6 +42,27 @@
   #jogo .prox { left:96px; top:770px; padding:16px 30px; font:700 24px/1 var(--txt); background:var(--tinta); color:#fff; border:0; border-radius:12px; cursor:pointer; display:none; }
   #jogo .placar { left:1250px; top:220px; width:254px; text-align:right; font:700 24px/1 var(--mono); color:var(--acento); }
   .cmp td:nth-child(2) { white-space:nowrap; }
+  .dv { position:absolute; display:flex; flex-direction:column; align-items:center; justify-content:center; font:700 20px/1.15 var(--txt); text-align:center; transition:transform .3s var(--ease), background .3s, border-color .3s, box-shadow .3s, opacity .3s, filter .3s; }
+  .dv span { font-size:44px; line-height:1.1; }
+  .dv small { font:600 15px/1.2 var(--mono); color:var(--tinta2); }
+  button.dv { cursor:pointer; color:var(--tinta); }
+  .dv.on { background:var(--acento); border-color:var(--acento); color:#fff; box-shadow:0 0 0 10px rgba(10,138,148,.18); }
+  .dv.on small { color:#e8fbfc; }
+  .dv.ok { background:#e3f6ee; border-color:#14a06a; }
+  .it .dv { position:absolute; }
+  #vgArea { left:96px; top:270px; width:1408px; height:330px; }
+  #vgArea .rot { position:absolute; top:236px; width:300px; text-align:center; font:700 19px/1.2 var(--mono); color:var(--acento2); }
+  #vgMsg { left:96px; top:610px; width:1100px; font:600 28px/1.35 var(--txt); min-height:80px; }
+  #vgGo, #crGo { left:1224px; top:620px; width:280px; height:80px; position:absolute; font:700 24px/1 var(--txt); }
+  #crArea { left:96px; top:270px; width:1408px; height:330px; }
+  .pista { position:absolute; left:0; width:1408px; height:96px; border-radius:16px; background:#fff; border:2px solid var(--linha); }
+  .pista b { position:absolute; left:20px; top:0; line-height:96px; font:700 24px/96px var(--txt); width:250px; }
+  .pista .corre { position:absolute; left:270px; top:20px; font-size:48px; line-height:56px; }
+  .pista .obst { position:absolute; top:10px; height:76px; width:16px; border-radius:6px; }
+  .pista .obst i { position:absolute; top:-2px; left:24px; white-space:nowrap; font:700 16px/1 var(--mono); font-style:normal; color:var(--tinta2); }
+  .pista .chegou { position:absolute; right:20px; top:0; font:700 22px/96px var(--mono); }
+  #crMsg { left:96px; top:620px; width:1100px; font:600 26px/1.35 var(--txt); }
+  #jogo .cena .emo { display:inline-block; }
 </style>
 </head>
 <body data-titulo="Arquitetura de Redes com IoT · Aula 03" data-tema="papel">
@@ -65,6 +87,13 @@
   <section class="slide" id="gancho" data-nome="Pergunta">
     <div class="pergunta" style="font-size:112px"><span class="en">Um vídeo gravado</span><br><span class="en" style="--d:200">no Japão chega no</span><br><em class="en carimbo" style="--d:500">seu celular. Como?</em></div>
     <p class="rodape" data-s="1">Ele atravessa o <b>oceano</b> por um cabo, corre pela <b>cidade</b> em outro, e no fim <b>voa pelo ar</b> até sua mão. 🌊🏙️📶</p>
+  </section>
+
+  <section class="slide" id="viagem" data-nome="A viagem do vídeo">
+    <header class="cab"><span class="cod">// cena · do japão até sua mão</span><h2 class="tit enx">A viagem do vídeo 🌏</h2></header>
+    <div class="it" id="vgArea"></div>
+    <p class="msg" id="vgMsg">Aperte o botão e acompanhe o vídeo atravessando o mundo!</p>
+    <button class="dv it" id="vgGo"><span>🎬</span>Mandar o vídeo</button>
   </section>
 
   <section class="slide" id="dois" data-nome="Dois caminhos">
@@ -133,6 +162,17 @@
       <div class="card canto pop" style="--d:250"><b class="big" style="color:var(--acento2)" data-conta="200000" data-mil>0</b><p><b>km por segundo</b>: a velocidade da luz dentro da fibra. Dá 5 voltas na Terra em 1 segundo!</p></div>
       <div class="card canto pop" style="--d:400"><b class="big" data-conta="90">0<small>%</small></b><p>da internet que entra e sai do Brasil passa por <b>Fortaleza (CE)</b>, onde os cabos chegam do mar (NIC.br).</p></div>
     </div>
+  </section>
+
+  <section class="slide" id="corrida" data-nome="A grande corrida">
+    <header class="cab"><span class="cod">// corrida · 2 km de distância</span><h2 class="tit enx">A grande corrida 🏁</h2></header>
+    <div class="it" id="crArea">
+      <div class="pista" style="top:0"><b>🔌 Cabo de cobre</b><div class="obst" style="left:560px;background:#C26A00"><i>📏 100 m</i></div><span class="corre">⚡</span><span class="chegou"></span></div>
+      <div class="pista" style="top:116px"><b>💡 Fibra óptica</b><span class="corre">💡</span><span class="chegou"></span></div>
+      <div class="pista" style="top:232px"><b>📶 Wi-Fi</b><div class="obst" style="left:760px;background:#999"><i>🧱 paredes</i></div><span class="corre">〰️</span><span class="chegou"></span></div>
+    </div>
+    <p class="msg" id="crMsg">Quem leva a mensagem mais longe? Aperte <b>Largada!</b></p>
+    <button class="dv it" id="crGo"><span>🏁</span>Largada!</button>
   </section>
 
   <section class="slide quiz" id="quiz2" data-nome="Quiz 2">
@@ -298,6 +338,44 @@
   }
   $("jProx").onclick=e=>{ e.stopPropagation(); if(i<cenas.length-1) i++; else { i=0; pts=0; $("jPlacar").textContent="0 / 5"; } mostra(); };
   mostra();
+})();
+
+/* ===== motion ===== */
+(function(){
+const $=id=>document.getElementById(id), espera=ms=>new Promise(r=>setTimeout(r,ms));
+document.querySelectorAll('.it').forEach(el=>['click','pointerdown','pointerup'].forEach(t=>el.addEventListener(t,e=>e.stopPropagation())));
+function dv(pai,x,y,w,h,ic,nome,sub){ const d=document.createElement('div'); d.className='dv'; d.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`; d.innerHTML=`<span>${ic}</span>${nome}${sub?`<small>${sub}</small>`:''}`; pai.appendChild(d); return d; }
+function cx(e){ return [parseFloat(e.style.left)+parseFloat(e.style.width)/2, parseFloat(e.style.top)+parseFloat(e.style.height)/2]; }
+function fio(pai,a,b){ const [x1,y1]=cx(a),[x2,y2]=cx(b); const f=document.createElement('div'); f.className='fio2'; f.style.cssText=`left:${x1}px;top:${y1-3}px;width:${Math.hypot(x2-x1,y2-y1)}px;transform:rotate(${Math.atan2(y2-y1,x2-x1)}rad)`; pai.prepend(f); return f; }
+function voa(pai,a,b,emo,ms,alto){ const [x1,y1]=cx(a),[x2,y2]=cx(b); const v=document.createElement('div'); v.className='voa'; v.textContent=emo; pai.appendChild(v);
+ v.animate([{left:x1-22+'px',top:y1-22+'px',opacity:0,transform:'scale(.5)'},{offset:.1,opacity:1,transform:'scale(1)'},{left:(x1+x2)/2-22+'px',top:Math.min(y1,y2)-(alto??70)+'px',offset:.5,transform:'scale(1.2)'},{left:x2-22+'px',top:y2-22+'px',opacity:1}],{duration:ms,easing:'cubic-bezier(.45,0,.3,1)',fill:'forwards'});
+ return new Promise(r=>setTimeout(()=>{v.remove();r();},ms)); }
+function pula(el){ el.animate([{transform:'scale(1.2)'},{transform:'none'}],{duration:400,easing:'cubic-bezier(.34,1.56,.64,1)'}); }
+
+/* VIAGEM */
+const A=$('vgArea'); const N=[['🎥','Japão','alguém grava'],['🌊','Cabo no mar','fibra · luz'],['🏙️','Cidade','fibra até o bairro'],['📡','Roteador','sua casa'],['📱','Seu celular','chegou!']];
+const nd=N.map((n,i)=>dv(A,i*314,50,200,170,n[0],n[1],n[2]));
+const R=['💡 fibra no fundo do mar','🔌 cabo pela rua','📶 ondas pelo ar'];
+const fs=[]; for(let i=0;i<4;i++){ fs.push(fio(A,nd[i],nd[i+1])); }
+[[1,'💡 luz · 10.000 km'],[2,'💡🔌 cabos da operadora'],[3,'📶 ondas no ar']].forEach(([i,t])=>{ const r=document.createElement('div'); r.className='rot'; r.style.left=(i*314-57)+'px'; r.textContent=t; A.appendChild(r); });
+const MS=['🎥 No <b>Japão</b>, alguém posta um vídeo. Ele vira <b>pacotinhos</b>…','🌊 Os pacotes viram <b>luz</b> e atravessam o oceano num <b>cabo de fibra</b> no fundo do mar!','🏙️ Chegam em <b>Fortaleza</b> e correm por <b>cabos</b> até o seu bairro.','📡 O <b>roteador</b> da sua casa transforma em <b>ondas de rádio</b>…','📱 …que <b>voam pelo ar</b> até o celular. Tudo em menos de 1 segundo! ⚡'];
+const EM=['🎬','💡','📦','〰️'];
+let oc=false; $('vgGo').onclick=async()=>{ if(oc) return; oc=true; nd.forEach(n=>n.classList.remove('on','ok')); fs.forEach(f=>f.classList.remove('on'));
+ for(let i=0;i<5;i++){ nd[i].classList.add('on'); pula(nd[i]); $('vgMsg').innerHTML=MS[i]; await espera(1300); if(i<4){ fs[i].classList.add('on'); await Promise.all([0,180,360].map(d=>espera(d).then(()=>voa(A,nd[i],nd[i+1],EM[i],1000,i===0?40:70)))); nd[i].classList.remove('on'); fs[i].classList.remove('on'); } }
+ nd[4].classList.add('ok'); const s=$('viagem'); Aula.confete(s,96+4*314+100,270+135); oc=false; };
+Deck.on('viagem',{entra(){ nd.forEach(n=>n.classList.remove('on','ok')); $('vgMsg').innerHTML='Aperte o botão e acompanhe o vídeo atravessando o mundo! 👉'; }});
+
+/* CORRIDA */
+const P=[...document.querySelectorAll('#crArea .pista')]; const fim=[[560-50,'😵 enfraqueceu nos 100 m','#C26A00'],[1408-340,'🏆 2 km em um piscar!','#14a06a'],[760-50,'🧱 parou nas paredes','#999']];
+let cro=false; $('crGo').onclick=async()=>{ if(cro) return; cro=true; $('crMsg').innerHTML='🏁 Vaaaai!'; P.forEach(p=>{ p.querySelector('.chegou').textContent=''; const c=p.querySelector('.corre'); c.getAnimations().forEach(a=>a.cancel()); c.style.left='270px'; c.style.opacity=1; });
+ const dur=[2600,1300,2300]; await Promise.all(P.map((p,i)=>{ const c=p.querySelector('.corre'); const a=c.animate([{left:'270px'},{left:fim[i][0]+'px'}],{duration:dur[i],easing:i===1?'cubic-bezier(.6,0,.2,1)':'cubic-bezier(.2,.6,.4,1)',fill:'forwards'});
+   return a.finished.then(()=>{ const ch=p.querySelector('.chegou'); ch.textContent=fim[i][1]; ch.style.color=fim[i][2]; pula(ch); if(i!==1){ c.animate([{transform:'rotate(0)'},{transform:'rotate(-20deg)'},{transform:'rotate(20deg)'},{transform:'none'}],{duration:400}); c.style.opacity=.4; } else { const s=$('corrida'); Aula.confete(s,96+1408-120,270+116+48); } }); }));
+ $('crMsg').innerHTML='💡 A <b>fibra</b> venceu: luz vai quilômetros. O <b>cobre</b> aguenta até <b>100 m</b> e o <b>Wi-Fi</b> perde força nas <b>paredes</b>.'; cro=false; };
+Deck.on('corrida',{entra(){ P.forEach(p=>{ p.querySelector('.chegou').textContent=''; const c=p.querySelector('.corre'); c.getAnimations().forEach(a=>a.cancel()); c.style.left='270px'; c.style.opacity=1; }); $('crMsg').innerHTML='Quem leva a mensagem mais longe? Aperte <b>Largada!</b> 👉'; }});
+
+/* JOGO: emoji pula a cada cena e resposta */
+new MutationObserver(()=>pula($('jEmo'))).observe($('jEmo'),{childList:true});
+new MutationObserver(()=>{ if($('jRes').textContent) pula($('jRes')); }).observe($('jRes'),{childList:true});
 })();
 </script>
 </body>
