@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 03 — Por onde a informação viaja | Arquitetura de Redes com IoT</title>
+<link rel="stylesheet" href="deck/deck.css?v=2">
+<link rel="stylesheet" href="aula.css">
+<style>
+  #capa .vis { left:700px; top:150px; width:900px; height:600px; }
+  .pulso { fill:none; stroke:var(--acento); stroke-width:10; stroke-linecap:round; stroke-dasharray:40 260; animation:corre 1.6s linear infinite; }
+  .pulso.b { stroke:var(--acento2); animation-delay:-.8s; }
+  .tubo { fill:none; stroke:var(--tinta); stroke-width:34; stroke-linecap:round; opacity:.12; }
+  @keyframes corre { to { stroke-dashoffset:-300; } }
+  .grade2 { left:96px; top:300px; width:1408px; }
+  .grade2 .card { min-height:380px; }
+  .big { font:400 110px/1 var(--tit); color:var(--acento); display:block; margin:10px 0; }
+  /* par trançado */
+  .trança path { fill:none; stroke-width:8; stroke-linecap:round; }
+  /* fibra */
+  #fibra svg, #parT svg { left:880px; top:300px; width:624px; height:460px; }
+  .luz { fill:none; stroke:#f2b100; stroke-width:6; stroke-dasharray:60 900; animation:luz 2.2s linear infinite; filter:drop-shadow(0 0 6px #f2b100); }
+  @keyframes luz { from { stroke-dashoffset:960; } to { stroke-dashoffset:0; } }
+  /* wifi interativo */
+  #wifi svg { left:96px; top:270px; width:1000px; height:540px; }
+  #wifi .lado { left:1140px; top:290px; width:364px; }
+  .onda { fill:none; stroke:var(--acento); stroke-width:5; }
+  .parede { fill:#cfcfc8; }
+  #wifiInfo { margin-top:12px; font:500 24px/1.4 var(--txt); color:var(--tinta2); }
+  /* jogo */
+  #jogo .cena { left:96px; top:280px; width:1408px; height:170px; display:flex; align-items:center; gap:36px; background:#fff; border:3px solid var(--tinta); border-radius:20px; padding:0 40px; box-sizing:border-box; }
+  #jogo .cena .emo { font-size:96px; }
+  #jogo .cena p { font:600 36px/1.3 var(--txt); margin:0; }
+  #jogo .ops { left:96px; top:490px; width:1408px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  #jogo .ops button { padding:28px 10px; font:700 30px/1.2 var(--txt); background:#fff; border:3px solid var(--linha); border-radius:18px; cursor:pointer; transition:transform .2s var(--ease), background .2s, border-color .2s; }
+  #jogo .ops button:hover { transform:translateY(-4px); border-color:var(--tinta); }
+  #jogo .ops button.certa { background:#e3f6ee; border-color:#14a06a; }
+  #jogo .ops button.errada { background:#fde8e8; border-color:#D7141D; animation:treme .4s; }
+  #jogo .res { left:96px; top:660px; width:1408px; font:600 30px/1.35 var(--txt); min-height:90px; }
+  #jogo .prox { left:96px; top:770px; padding:16px 30px; font:700 24px/1 var(--txt); background:var(--tinta); color:#fff; border:0; border-radius:12px; cursor:pointer; display:none; }
+  #jogo .placar { left:1250px; top:220px; width:254px; text-align:right; font:700 24px/1 var(--mono); color:var(--acento); }
+  .cmp td:nth-child(2) { white-space:nowrap; }
+</style>
+</head>
+<body data-titulo="Arquitetura de Redes com IoT · Aula 03" data-tema="papel">
+<div id="stage">
+
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <svg class="vis" viewBox="0 0 900 600">
+      <path class="tubo" d="M40 520 C 260 520, 260 120, 480 120 S 760 360, 880 80"/>
+      <path class="pulso" d="M40 520 C 260 520, 260 120, 480 120 S 760 360, 880 80"/>
+      <path class="pulso b" d="M40 520 C 260 520, 260 120, 480 120 S 760 360, 880 80"/>
+      <g class="desenha" style="--d:400" stroke="var(--acento2)" stroke-width="5" fill="none" stroke-linecap="round">
+        <path d="M700 470 a60 60 0 0 1 120 0"/><path d="M670 470 a90 90 0 0 1 180 0"/><path d="M640 470 a120 120 0 0 1 240 0"/>
+      </g>
+      <circle cx="760" cy="470" r="14" fill="var(--acento2)"/>
+    </svg>
+    <div class="capa-olho en" style="--d:100">// AULA 03 · ARQUITETURA DE REDES COM IOT</div>
+    <h1 class="mega capa-h1"><span class="en" style="--d:200" data-scr>CABO OU</span><span class="en destaque" style="--d:400">SEM FIO?</span></h1>
+    <p class="capa-sub en" style="--d:650">Por onde a informação viaja: cobre, luz e ondas no ar.</p>
+    <div class="capa-term en term-cursor" style="--d:900">&gt; aperte → para começar</div>
+  </section>
+
+  <section class="slide" id="gancho" data-nome="Pergunta">
+    <div class="pergunta" style="font-size:112px"><span class="en">Um vídeo gravado</span><br><span class="en" style="--d:200">no Japão chega no</span><br><em class="en carimbo" style="--d:500">seu celular. Como?</em></div>
+    <p class="rodape" data-s="1">Ele atravessa o <b>oceano</b> por um cabo, corre pela <b>cidade</b> em outro, e no fim <b>voa pelo ar</b> até sua mão. 🌊🏙️📶</p>
+  </section>
+
+  <section class="slide" id="dois" data-nome="Dois caminhos">
+    <header class="cab"><span class="cod">// 01 · meios de transmissão</span><h2 class="tit enx">Dois jeitos de viajar</h2></header>
+    <div class="grade2">
+      <div class="card canto pop" style="--d:150"><div class="icw" data-ic="seta"></div><h3>🔌 Cabeado</h3><p>A informação vai por um <b>fio</b>: cobre (eletricidade) ou fibra (luz).</p><p>Como uma <b>estrada</b>: mais rápida e estável, mas precisa “construir” o caminho.</p></div>
+      <div class="card canto pop" style="--d:350"><div class="icw" data-ic="nuvem"></div><h3>📶 Sem fio</h3><p>A informação vai pelo <b>ar</b>, em ondas de rádio invisíveis.</p><p>Como um <b>avião</b>: liberdade para ir a qualquer lugar, mas sofre com obstáculos e “tempo ruim”.</p></div>
+    </div>
+  </section>
+
+  <section class="slide" id="parT" data-nome="Par trançado">
+    <header class="cab"><span class="cod">// 02 · cabeado</span><h2 class="tit enx">Cabo de rede (par trançado)</h2></header>
+    <div class="col-txt">
+      <p class="en" style="--d:150">O cabo azul do laboratório! Por dentro: <b>8 fiozinhos de cobre</b> trançados em <b>4 pares</b>.</p>
+      <p data-s="1">Por que trançado? A trança <b>protege contra interferência</b> — como torcer uma corda para ficar mais forte.</p>
+      <p data-s="2">Ponta: conector <b>RJ-45</b>. Limite: <b>100 metros</b> por cabo.</p>
+      <p data-s="3">Cat5e: 1 Gbps · Cat6: 1 Gbps (10 Gbps em até ~50 m) · Cat6a: 10 Gbps.</p>
+    </div>
+    <svg viewBox="0 0 624 460" class="trança">
+      <g class="desenha" style="--d:300">
+        <path d="M20 120 C 90 60, 160 180, 230 120 S 370 60, 440 120 S 580 180, 610 120" stroke="#0A8A94"/>
+        <path d="M20 120 C 90 180, 160 60, 230 120 S 370 180, 440 120 S 580 60, 610 120" stroke="#e8f4f4" style="stroke:#9fd6d9"/>
+        <path d="M20 220 C 90 160, 160 280, 230 220 S 370 160, 440 220 S 580 280, 610 220" stroke="#C26A00"/>
+        <path d="M20 220 C 90 280, 160 160, 230 220 S 370 280, 440 220 S 580 160, 610 220" stroke="#f0c48a"/>
+        <path d="M20 320 C 90 260, 160 380, 230 320 S 370 260, 440 320 S 580 380, 610 320" stroke="#14a06a"/>
+        <path d="M20 320 C 90 380, 160 260, 230 320 S 370 380, 440 320 S 580 260, 610 320" stroke="#9ad9bd"/>
+        <path d="M20 410 C 90 350, 160 470, 230 410 S 370 350, 440 410 S 580 470, 610 410" stroke="#7a4b2a"/>
+        <path d="M20 410 C 90 470, 160 350, 230 410 S 370 470, 440 410 S 580 350, 610 410" stroke="#d6b79c"/>
+      </g>
+    </svg>
+  </section>
+
+  <section class="slide quiz" id="quiz1" data-nome="Quiz 1">
+    <div class="qz-cod">// QUIZ RELÂMPAGO 1</div>
+    <h2 class="qz-p en">Qual o tamanho máximo de um cabo de rede comum?</h2>
+    <div class="qz-ops">
+      <button class="op en" style="--d:100" data-l="A">10 metros</button>
+      <button class="op en" style="--d:200" data-l="B" data-certa>100 metros</button>
+      <button class="op en" style="--d:300" data-l="C">1 quilômetro</button>
+      <button class="op en" style="--d:400" data-l="D">Não tem limite</button>
+    </div>
+    <p class="qz-fb" data-ok="Isso! Passou de 100 m, o sinal enfraquece. Aí precisa de um switch no meio. 📏" data-no="Quase! O limite do par trançado é 100 metros."></p>
+  </section>
+
+  <section class="slide" id="fibra" data-nome="Fibra óptica">
+    <header class="cab"><span class="cod">// 03 · cabeado</span><h2 class="tit enx">Fibra óptica: internet de luz</h2></header>
+    <div class="col-txt">
+      <p class="en" style="--d:150">Um fio de <b>vidro</b> fino como um <b>fio de cabelo</b>. Dentro dele viaja <b>luz</b>, não eletricidade.</p>
+      <p data-s="1">A luz vai <b>quicando nas paredes</b> do fio, como numa lanterna dentro de um canudo espelhado.</p>
+      <p data-s="2"><span class="ok">✓</span> Muito rápida, vai <b>quilômetros</b> e não sofre interferência elétrica.</p>
+      <p data-s="3"><span class="no-ok">✗</span> Mais cara e delicada: não pode dobrar muito.</p>
+    </div>
+    <svg viewBox="0 0 624 460">
+      <rect x="10" y="150" width="604" height="160" rx="80" fill="#fff" stroke="#111" stroke-width="4"/>
+      <rect x="30" y="170" width="564" height="120" rx="60" fill="rgba(10,138,148,.08)"/>
+      <path class="luz" d="M30 230 L110 175 L190 285 L270 175 L350 285 L430 175 L510 285 L594 200"/>
+      <path class="luz" style="animation-delay:-1.1s" d="M30 230 L110 175 L190 285 L270 175 L350 285 L430 175 L510 285 L594 200"/>
+      <text x="312" y="370" text-anchor="middle" font-family="JetBrains Mono" font-size="22" fill="#555">luz quicando dentro do vidro</text>
+    </svg>
+  </section>
+
+  <section class="slide" id="numeros" data-nome="Em números">
+    <header class="cab"><span class="cod">// curiosidades</span><h2 class="tit enx">A internet mora no fundo do mar</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><b class="big" data-conta="99">0<small>%</small></b><p>do tráfego de internet <b>entre países</b> passa por <b>cabos submarinos</b> de fibra (UIT/ONU). Satélites: menos de 1%.</p></div>
+      <div class="card canto pop" style="--d:250"><b class="big" style="color:var(--acento2)" data-conta="200000" data-mil>0</b><p><b>km por segundo</b>: a velocidade da luz dentro da fibra. Dá 5 voltas na Terra em 1 segundo!</p></div>
+      <div class="card canto pop" style="--d:400"><b class="big" data-conta="90">0<small>%</small></b><p>da internet que entra e sai do Brasil passa por <b>Fortaleza (CE)</b>, onde os cabos chegam do mar (NIC.br).</p></div>
+    </div>
+  </section>
+
+  <section class="slide quiz" id="quiz2" data-nome="Quiz 2">
+    <div class="qz-cod">// QUIZ RELÂMPAGO 2</div>
+    <h2 class="qz-p en">O que viaja dentro da fibra óptica?</h2>
+    <div class="qz-ops">
+      <button class="op en" style="--d:100" data-l="A">Água</button>
+      <button class="op en" style="--d:200" data-l="B">Eletricidade</button>
+      <button class="op en" style="--d:300" data-l="C" data-certa>Luz</button>
+      <button class="op en" style="--d:400" data-l="D">Som</button>
+    </div>
+    <p class="qz-fb" data-ok="Exato! Pulsos de luz carregam os dados. 💡" data-no="Ops! Eletricidade é no cabo de cobre. Na fibra, é LUZ."></p>
+  </section>
+
+  <section class="slide" id="ar" data-nome="Sem fio">
+    <header class="cab"><span class="cod">// 04 · sem fio</span><h2 class="tit enx">Sem fio: ondas no ar</h2></header>
+    <div class="col-txt">
+      <p class="en" style="--d:150">O roteador “fala” com ondas de rádio invisíveis, como uma <b>rádio FM</b> só para sua casa.</p>
+      <p data-s="1">Quanto mais <b>longe</b> e mais <b>paredes</b>, mais fraco o sinal — como gritar de outro cômodo.</p>
+      <p data-s="2">Micro-ondas, espelhos e água (aquário!) também atrapalham.</p>
+    </div>
+    <div class="card canto col-vis zoom" style="--d:300"><div class="icw" data-ic="celular"></div><h3>Família sem fio</h3>
+      <ul class="lista" style="position:static;margin-top:16px"><li>📶 Wi-Fi</li><li>🎧 Bluetooth</li><li>💡 Zigbee</li><li>🌾 LoRa</li><li>📱 4G / 5G</li></ul></div>
+  </section>
+
+  <section class="slide" id="wifi" data-nome="2,4 vs 5 GHz">
+    <header class="cab"><span class="cod">// interativo</span><h2 class="tit enx">Wi-Fi: 2,4 GHz ou 5 GHz?</h2></header>
+    <svg viewBox="0 0 1000 540" id="wifiSvg"></svg>
+    <div class="lado">
+      <button class="btn on" data-f="24">🐢 2,4 GHz</button>
+      <button class="btn" data-f="5">🐇 5 GHz</button>
+      <p id="wifiInfo"></p>
+    </div>
+  </section>
+
+  <section class="slide quiz" id="quiz3" data-nome="Quiz 3">
+    <div class="qz-cod">// QUIZ RELÂMPAGO 3</div>
+    <h2 class="qz-p en">Seu quarto fica longe do roteador, atrás de 2 paredes. Qual rede usar?</h2>
+    <div class="qz-ops">
+      <button class="op en" style="--d:100" data-l="A" data-certa>2,4 GHz</button>
+      <button class="op en" style="--d:200" data-l="B">5 GHz</button>
+      <button class="op en" style="--d:300" data-l="C">Tanto faz</button>
+      <button class="op en" style="--d:400" data-l="D">Bluetooth</button>
+    </div>
+    <p class="qz-fb" data-ok="Boa! 2,4 GHz é mais lenta, mas atravessa paredes melhor. 🧱" data-no="Hmm… 5 GHz é rápida mas perde força nas paredes. Melhor 2,4 GHz."></p>
+  </section>
+
+  <section class="slide" id="iot" data-nome="Sem fio no IoT">
+    <header class="cab"><span class="cod">// 05 · IoT</span><h2 class="tit enx">Cada coisa, sua conexão</h2></header>
+    <table class="cmp">
+      <tr class="en"><th>Tecnologia</th><th>Alcance</th><th>Bateria</th><th>Analogia / uso</th></tr>
+      <tr data-s="1"><td>🎧 Bluetooth</td><td>~10 m</td><td>dura muito</td><td>Cochicho ao pé do ouvido: fone, relógio</td></tr>
+      <tr data-s="2"><td>📶 Wi-Fi</td><td>casa</td><td>gasta muito</td><td>Conversa na sala: TV, câmera, notebook</td></tr>
+      <tr data-s="3"><td>💡 Zigbee</td><td>~25 m (em malha)</td><td>dura muito</td><td>Telefone sem fio de vizinho a vizinho: lâmpadas</td></tr>
+      <tr data-s="4"><td>🌾 LoRa</td><td>quilômetros</td><td>anos!</td><td>Sino da igreja: longe, mensagem curtinha. Fazenda</td></tr>
+      <tr data-s="5"><td>📱 4G / 5G</td><td>a cidade toda</td><td>médio</td><td>Rádio da cidade: celular, carro conectado</td></tr>
+    </table>
+  </section>
+
+  <section class="slide" id="jogo" data-nome="Jogo: qual conexão?">
+    <header class="cab"><span class="cod">// jogo</span><h2 class="tit enx">Você é o engenheiro! 👷</h2></header>
+    <div class="placar" id="jPlacar">0 / 5</div>
+    <div class="cena"><span class="emo" id="jEmo"></span><p id="jTxt"></p></div>
+    <div class="ops" id="jOps"></div>
+    <p class="res" id="jRes"></p>
+    <button class="prox" id="jProx">Próximo desafio →</button>
+  </section>
+
+  <section class="slide quiz" id="quiz4" data-nome="Quiz final">
+    <div class="qz-cod">// DESAFIO FINAL</div>
+    <h2 class="qz-p en">Um sensor no meio de uma fazenda, a 3 km da sede, com bateria. Qual conexão?</h2>
+    <div class="qz-ops">
+      <button class="op en" style="--d:100" data-l="A">Bluetooth</button>
+      <button class="op en" style="--d:200" data-l="B">Wi-Fi da casa</button>
+      <button class="op en" style="--d:300" data-l="C" data-certa>LoRa</button>
+      <button class="op en" style="--d:400" data-l="D">Cabo de rede</button>
+    </div>
+    <p class="qz-fb" data-ok="Mandou bem! LoRa vai longe e a bateria dura anos. 🌾" data-no="Quase! Longe + bateria = LoRa. Cabo de rede só vai até 100 m."></p>
+  </section>
+
+  <section class="slide" id="pratica" data-nome="Mão na massa">
+    <header class="cab"><span class="cod">// prática</span><h2 class="tit enx">Mão na massa 🔍</h2></header>
+    <ul class="lista" style="left:96px;top:300px;width:1408px">
+      <li data-s="1">Pegue um <b>cabo de rede</b>: ache o conector RJ-45 e leia a categoria escrita no cabo (Cat5e? Cat6?).</li>
+      <li data-s="2">No celular, abra o Wi-Fi e veja as <b>barrinhas</b> perto do roteador.</li>
+      <li data-s="3">Ande pela escola: atrás de 1, 2, 3 paredes. <b>Anote</b> quando o sinal cai.</li>
+      <li data-s="4">Desafio: liste 3 aparelhos da sua casa e qual conexão cada um usa.</li>
+    </ul>
+  </section>
+
+  <section class="slide" id="resumo" data-nome="Resumo">
+    <header class="cab"><span class="cod">// resumo</span><h2 class="tit enx">Levando pra casa</h2></header>
+    <ul class="lista" style="left:96px;top:300px;width:1408px">
+      <li data-s="1"><b>Par trançado</b>: cobre, eletricidade, até 100 m.</li>
+      <li data-s="2"><b>Fibra</b>: vidro, luz, quilômetros — e o fundo do mar.</li>
+      <li data-s="3"><b>Wi-Fi</b>: 2,4 GHz vai longe · 5 GHz é rápido.</li>
+      <li data-s="4"><b>IoT</b>: Bluetooth perto · Zigbee em malha · LoRa longe · 5G na cidade.</li>
+    </ul>
+  </section>
+
+  <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega" style="left:96px;top:250px"><span class="en">Você acertou</span><br><span class="en destaque" style="--d:200" id="pontos">0 de 4</span></h1>
+    <p class="rodape en" style="--d:500;top:640px">Próxima aula: <b>TCP/IP</b> — a língua que todos os aparelhos falam. 👋</p>
+  </section>
+
+</div>
+<script src="deck/deck.js?v=2"></script>
+<script src="aula.js"></script>
+<script>
+/* ===== Wi-Fi interativo: ondas atravessando paredes ===== */
+(function(){
+  const NS="http://www.w3.org/2000/svg", svg=document.getElementById("wifiSvg");
+  const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+  const paredes=[330,560,790];
+  let f="24", raf=null, t0=0;
+  const cfg={ "24":{perda:.22, gap:70, vel:1, txt:"🐢 <b>2,4 GHz</b>: mais devagar, mas atravessa as paredes e chega no fundo da casa."},
+              "5": {perda:.5,  gap:40, vel:1.8, txt:"🐇 <b>5 GHz</b>: bem mais rápido perto do roteador, mas perde força a cada parede."} };
+  svg.append(el("rect",{x:0,y:0,width:1000,height:540,fill:"#fff",rx:20,stroke:"#ddd"}));
+  paredes.forEach(x=>svg.append(el("rect",{class:"parede",x:x,y:30,width:26,height:480,rx:4})));
+  ["Sala","Cozinha","Quarto","Quintal"].forEach((n,i)=>{const t=el("text",{x:[180,445,675,895][i],y:500,"text-anchor":"middle","font-family":"Inter","font-weight":700,"font-size":22,fill:"#888"});t.textContent=n;svg.append(t);});
+  const roteador=el("text",{x:70,y:285,"font-size":60,"text-anchor":"middle"}); roteador.textContent="📡"; svg.append(roteador);
+  const gOndas=el("g",{}); svg.append(gOndas);
+  const barras=[]; [180,445,675,895].forEach(x=>{const g=el("g",{});for(let i=0;i<4;i++){const r=el("rect",{x:x-36+i*20,y:110-i*18,width:14,height:20+i*18,rx:3,fill:"#ddd"});g.append(r);} barras.push(g); svg.append(g);});
+  function forca(x){ let s=1-(x-70)/2600; paredes.forEach(p=>{ if(x>p) s*=1-cfg[f].perda; }); return Math.max(0,s); }
+  function desenhaBarras(){ [180,445,675,895].forEach((x,i)=>{ const n=Math.round(forca(x)*4); [...barras[i].children].forEach((r,j)=>r.setAttribute("fill", j<n ? (n>2?"#14a06a":n>1?"#C26A00":"#D7141D") : "#ddd")); }); }
+  function quadro(t){
+    gOndas.innerHTML=""; const c=cfg[f];
+    for(let k=0;k<14;k++){
+      const r=((t/16*c.vel)+k*c.gap)%980; if(r<10) continue;
+      const x=70+r, op=forca(x); if(op<=.03) continue;
+      gOndas.append(el("path",{class:"onda",d:`M ${70+r*Math.cos(.7)} ${280-r*Math.sin(.7)} A ${r} ${r} 0 0 1 ${70+r*Math.cos(.7)} ${280+r*Math.sin(.7)}`,opacity:op.toFixed(2),"stroke-width":f==="5"?3:6}));
+    }
+    raf=requestAnimationFrame(quadro);
+  }
+  function set(nf){ f=nf; document.getElementById("wifiInfo").innerHTML=cfg[f].txt; desenhaBarras();
+    document.querySelectorAll("#wifi .btn").forEach(b=>b.classList.toggle("on",b.dataset.f===f)); }
+  document.querySelectorAll("#wifi .btn").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();set(b.dataset.f);}));
+  set("24");
+  Deck.on("wifi",{entra(){cancelAnimationFrame(raf);raf=requestAnimationFrame(quadro);}, sai(){cancelAnimationFrame(raf);}});
+})();
+
+/* ===== Jogo: qual conexão? ===== */
+(function(){
+  const opcoes=["🎧 Bluetooth","📶 Wi-Fi","🌾 LoRa","🔌 Cabo de rede"];
+  const cenas=[
+    {e:"🎧",t:"Ligar o fone sem fio no celular, que está no seu bolso.",c:0,x:"Bluetooth: pertinho e gastando pouca bateria."},
+    {e:"📺",t:"Assistir Netflix em 4K na smart TV da sala.",c:1,x:"Wi-Fi: muita velocidade dentro de casa. (Cabo também serviria!)"},
+    {e:"🐄",t:"Coleira que mostra onde está o boi, numa fazenda enorme.",c:2,x:"LoRa: alcança quilômetros e a bateria dura anos."},
+    {e:"🎮",t:"Servidor de jogos da escola que não pode travar nunca.",c:3,x:"Cabo: o mais estável, sem interferência."},
+    {e:"⌚",t:"Relógio que manda seus batimentos para o celular.",c:0,x:"Bluetooth: perto e econômico."}
+  ];
+  let i=0, pts=0, feito=false;
+  const $=id=>document.getElementById(id);
+  function mostra(){
+    feito=false; const c=cenas[i]; $("jEmo").textContent=c.e; $("jTxt").textContent=c.t; $("jRes").textContent=""; $("jProx").style.display="none";
+    $("jOps").innerHTML=""; opcoes.forEach((o,k)=>{ const b=document.createElement("button"); b.textContent=o;
+      b.onclick=e=>{ e.stopPropagation(); if(feito) return; feito=true; const ok=k===c.c;
+        b.classList.add(ok?"certa":"errada"); if(!ok) $("jOps").children[c.c].classList.add("certa");
+        if(ok){ pts++; const s=$("jogo"), r=b.getBoundingClientRect(), q=s.getBoundingClientRect(), z=q.width/1600; Aula.confete(s,(r.left-q.left+r.width/2)/z,(r.top-q.top)/z); }
+        $("jRes").textContent=(ok?"✅ Acertou! ":"❌ Não! ")+c.x; $("jPlacar").textContent=pts+" / "+cenas.length;
+        $("jProx").textContent = i<cenas.length-1 ? "Próximo desafio →" : "Jogar de novo ↺"; $("jProx").style.display="block"; };
+      $("jOps").append(b); });
+  }
+  $("jProx").onclick=e=>{ e.stopPropagation(); if(i<cenas.length-1) i++; else { i=0; pts=0; $("jPlacar").textContent="0 / 5"; } mostra(); };
+  mostra();
+})();
+</script>
+</body>
+</html>
